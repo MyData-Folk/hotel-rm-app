@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/feather-icons"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -338,6 +339,9 @@
     <script>
         // Configuration
         const API_BASE = 'https://api-folkestone.e-hotelmanager.com';
+        const API_KEY = ''; // Set via environment or prompt
+        const sanitize = (html) => DOMPurify.sanitize(html);
+        const authHeaders = () => API_KEY ? { 'Authorization': `Bearer ${API_KEY}` } : {};
         
         // Éléments DOM
         const elements = {
@@ -501,12 +505,12 @@
                     </table>
                 </div>
             `;
-            elements.hotelsList.innerHTML = html;
+            elements.hotelsList.innerHTML = sanitize(html);
             feather.replace();
         }
 
         function updateHotelSelects(hotels) {
-            const options = hotels.map(hotel => `<option value="${hotel}">${hotel}</option>`).join('');
+            const options = hotels.map(hotel => sanitize(`<option value="${hotel}">${hotel}</option>`)).join('');
             
             elements.excelHotelSelect.innerHTML = '<option value="">Sélectionnez un hôtel</option>' + options;
             elements.jsonHotelSelect.innerHTML = '<option value="">Sélectionnez un hôtel</option>' + options;
@@ -528,7 +532,8 @@
             
             try {
                 const response = await fetch(`${API_BASE}/hotels?hotel_id=${encodeURIComponent(hotelId)}`, {
-                    method: 'POST'
+                    method: 'POST',
+                    headers: authHeaders()
                 });
                 
                 if (!response.ok) {
@@ -560,7 +565,8 @@
             
             try {
                 const response = await fetch(`${API_BASE}/hotels/${encodeURIComponent(hotelId)}`, {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    headers: authHeaders()
                 });
                 
                 if (!response.ok) throw new Error('Erreur lors de la suppression');
@@ -623,6 +629,7 @@
                 
                 const response = await fetch(`${API_BASE}${endpoint}?hotel_id=${encodeURIComponent(hotelId)}`, {
                     method: 'POST',
+                    headers: authHeaders(),
                     body: formData
                 });
                 
@@ -714,7 +721,7 @@
                     }
                 }
                 
-                elements.detailedStatus.innerHTML = detailedHtml;
+                elements.detailedStatus.innerHTML = sanitize(detailedHtml);
                 feather.replace();
                 
             } catch (error) {
