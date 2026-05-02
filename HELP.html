@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel RM App - Guide Complet</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --border: #334155;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --code-bg: #0d1117;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 24px 0;
+            z-index: 100;
+        }
+
+        .sidebar h2 {
+            padding: 0 24px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 8px 24px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            color: var(--text);
+            background: var(--surface-hover);
+            border-left-color: var(--accent);
+        }
+
+        .sidebar .section-title {
+            padding: 16px 24px 4px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Main content */
+        .main {
+            margin-left: 280px;
+            padding: 48px 64px;
+            max-width: 900px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        h1 + p { color: var(--text-muted); margin-bottom: 48px; font-size: 18px; }
+
+        h2 {
+            font-size: 24px;
+            margin-top: 56px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            color: #fff;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        p { margin-bottom: 16px; color: var(--text-muted); }
+
+        ul, ol { margin-bottom: 16px; padding-left: 24px; color: var(--text-muted); }
+        li { margin-bottom: 8px; }
+        li strong { color: var(--text); }
+
+        code {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--success);
+        }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            margin-bottom: 24px;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-get { background: #064e3b; color: #6ee7b7; }
+        .badge-post { background: #1e3a5f; color: #93c5fd; }
+        .badge-delete { background: #4c1d1d; color: #fca5a5; }
+        .badge-auth { background: #78350f; color: #fcd34d; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            background: var(--surface);
+            color: var(--text);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card h4 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .step-content { flex: 1; }
+        .step-content h4 { color: #fff; margin-bottom: 4px; }
+        .step-content p { margin-bottom: 8px; }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            border-left: 4px solid;
+        }
+
+        .alert-info { background: #1e3a5f33; border-color: var(--accent); }
+        .alert-warning { background: #78350f33; border-color: var(--warning); }
+        .alert-danger { background: #4c1d1d33; border-color: var(--danger); }
+
+        /* Mobile */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 200;
+            background: var(--accent);
+            border: none;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+            .sidebar.open { transform: translateX(0); }
+            .main { margin-left: 0; padding: 24px; }
+            .menu-toggle { display: flex; align-items: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+
+<nav class="sidebar">
+    <h2>Hotel RM App</h2>
+
+    <div class="section-title">Deploiement</div>
+    <a href="#coolify">Deployer avec Coolify</a>
+    <a href="#env-vars">Variables d'environnement</a>
+    <a href="#first-start">Premier demarrage</a>
+
+    <div class="section-title">Backend API</div>
+    <a href="#api-auth">Authentification</a>
+    <a href="#hotels-mgmt">Gestion des Hotels</a>
+    <a href="#uploads">Uploads (Excel/JSON)</a>
+    <a href="#data-access">Acces aux Donnees</a>
+    <a href="#simulation">Simulation Tarifaire</a>
+    <a href="#availability">Disponibilite</a>
+    <a href="#export">Export Excel</a>
+
+    <div class="section-title">Frontend</div>
+    <a href="#frontend-simulator">Simulateur</a>
+    <a href="#frontend-availability">Disponibilite</a>
+    <a href="#frontend-admin">Administration</a>
+
+    <div class="section-title">Operations</div>
+    <a href="#monitoring">Monitoring</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+</nav>
+
+<main class="main">
+    <h1>Hotel RM App</h1>
+    <p>Guide complet de deploiement, configuration et utilisation</p>
+
+    <!-- ===================== DEPLOIEMENT ===================== -->
+
+    <h2 id="coolify">Deployer avec Coolify</h2>
+
+    <p>Coolify est une plateforme PaaS self-hosted. Voici les etapes pour deployer Hotel RM App.</p>
+
+    <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+            <h4>Creer un nouveau projet</h4>
+            <p>Dans Coolify, allez dans <strong>Projects &gt; New Project</strong>. Nommez-le "Hotel RM" ou similaire.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+            <h4>Ajouter la ressource Backend (API)</h4>
+            <p>Cliquez <strong>+ New Resource &gt; Docker Compose</strong>. Connectez votre repo GitHub et selectionnez la branche <code>main</code>.</p>
+            <p>Coolify detectera le <code>docker-compose.yml</code> automatiquement. Il deployera l'API + PostgreSQL.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+            <h4>Configurer les variables d'environnement</h4>
+            <p>Dans l'onglet <strong>Environment Variables</strong> du service API :</p>
+<pre><code>DATABASE_URL=postgresql://hotelrm:VOTRE_MOT_DE_PASSE@db:5432/hotelrm
+API_KEY=votre-cle-secrete-generee
+DATA_DIR=/app/data
+ALLOWED_ORIGINS=https://votre-domaine-frontend.com
+LOG_LEVEL=INFO
+DB_PASSWORD=VOTRE_MOT_DE_PASSE</code></pre>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+            <h4>Configurer le domaine</h4>
+            <p>Dans l'onglet <strong>Domains</strong>, assignez un domaine (ex: <code>api.monhotel.com</code>). Coolify gere automatiquement le certificat SSL via Let's Encrypt.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+            <h4>Deployer le Frontend (optionnel)</h4>
+            <p>Ajoutez une seconde ressource <strong>Nixpacks</strong> pointant vers le dossier <code>frontend-app/</code>. Configurez :</p>
+<pre><code>VITE_API_URL=https://api.monhotel.com</code></pre>
+            <p>Build command : <code>npm run build</code> — Publish directory : <code>dist</code></p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+            <h4>Lancer le deploiement</h4>
+            <p>Cliquez <strong>Deploy</strong>. Coolify va builder l'image Docker, demarrer PostgreSQL, puis l'API. Le healthcheck (<code>/health</code>) confirmera que tout est operationnel.</p>
+        </div>
+    </div>
+
+    <div class="alert alert-info">
+        <strong>Deployement automatique :</strong> Activez "Auto Deploy" dans Coolify pour redemarrer automatiquement a chaque push sur <code>main</code>.
+    </div>
+
+    <h2 id="env-vars">Variables d'environnement</h2>
+
+    <table>
+        <thead>
+            <tr><th>Variable</th><th>Requis</th><th>Default</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>DATABASE_URL</code></td><td>Prod: oui</td><td><code>sqlite:///local.db</code></td><td>URL PostgreSQL de connexion</td></tr>
+            <tr><td><code>API_KEY</code></td><td>Prod: oui</td><td><em>(vide)</em></td><td>Cle secrete pour endpoints proteges. Si vide, auth desactivee</td></tr>
+            <tr><td><code>DATA_DIR</code></td><td>Non</td><td><code>/app/data</code></td><td>Repertoire pour les fichiers JSON generes</td></tr>
+            <tr><td><code>MAX_UPLOAD_SIZE</code></td><td>Non</td><td><code>10485760</code></td><td>Taille max upload en bytes (10 MB)</td></tr>
+            <tr><td><code>ALLOWED_ORIGINS</code></td><td>Prod: oui</td><td>Liste predefinies</td><td>Origines CORS (defini dans config.py)</td></tr>
+            <tr><td><code>LOG_LEVEL</code></td><td>Non</td><td><code>INFO</code></td><td>DEBUG, INFO, WARNING, ERROR</td></tr>
+            <tr><td><code>DB_PASSWORD</code></td><td>Prod: oui</td><td>-</td><td>Mot de passe PostgreSQL (utilise par docker-compose)</td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="first-start">Premier demarrage</h2>
+
+    <ol>
+        <li>L'API cree automatiquement les tables au demarrage (<code>SQLModel.metadata.create_all</code>)</li>
+        <li>Creez votre premier hotel via l'API ou l'interface admin</li>
+        <li>Uploadez un fichier Excel de planning et un fichier JSON de configuration</li>
+        <li>Vous pouvez maintenant simuler des tarifs</li>
+    </ol>
+
+    <div class="alert alert-warning">
+        <strong>Important :</strong> En production, definissez toujours <code>API_KEY</code>. Sans cette variable, les endpoints de creation/suppression sont accessibles a tous.
+    </div>
+
+    <!-- ===================== BACKEND API ===================== -->
+
+    <h2 id="api-auth">Authentification</h2>
+
+    <p>Les endpoints qui modifient des donnees necessitent un header <code>Authorization</code> :</p>
+
+<pre><code>Authorization: Bearer votre-cle-api-secrete</code></pre>
+
+    <table>
+        <thead><tr><th>Endpoint</th><th>Auth requise</th></tr></thead>
+        <tbody>
+            <tr><td><code>POST /hotels</code></td><td><span class="badge badge-auth">OUI</span></td></tr>
+            <tr><td><code>DELETE /hotels/{id}</code></td><td><span class="badge badge-auth">OUI</span></td></tr>
+            <tr><td><code>POST /upload/excel</code></td><td><span class="badge badge-auth">OUI</span></td></tr>
+            <tr><td><code>POST /upload/config</code></td><td><span class="badge badge-auth">OUI</span></td></tr>
+            <tr><td>Tous les <code>GET</code></td><td>Non</td></tr>
+            <tr><td><code>POST /simulate</code></td><td>Non</td></tr>
+            <tr><td><code>POST /availability</code></td><td>Non</td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="hotels-mgmt">Gestion des Hotels</h2>
+
+    <h3>Creer un hotel</h3>
+<pre><code><span class="badge badge-post">POST</span> /hotels?hotel_id=mon-hotel
+
+# Header requis
+Authorization: Bearer votre-cle
+
+# Reponse
+{"status": "ok", "hotel_id": "mon-hotel"}</code></pre>
+
+    <p>Regles pour <code>hotel_id</code> : 3 a 64 caracteres, minuscules, chiffres, tirets et underscores uniquement. Commence par une lettre ou un chiffre.</p>
+
+    <h3>Lister les hotels</h3>
+<pre><code><span class="badge badge-get">GET</span> /hotels
+
+# Reponse
+["hotel-paris", "hotel-lyon", "hotel-nice"]</code></pre>
+
+    <h3>Supprimer un hotel</h3>
+<pre><code><span class="badge badge-delete">DELETE</span> /hotels/mon-hotel
+
+# Supprime l'hotel, sa config, et son fichier de donnees
+{"status": "ok", "message": "Hotel 'mon-hotel' et ses donnees supprimes."}</code></pre>
+
+    <h2 id="uploads">Uploads</h2>
+
+    <h3>Upload Planning Excel/CSV</h3>
+
+    <div class="card">
+        <h4>POST /upload/excel</h4>
+        <p>Envoie un fichier Excel (.xlsx) ou CSV (.csv) contenant le planning de l'hotel.</p>
+<pre><code>curl -X POST "https://api.monhotel.com/upload/excel?hotel_id=mon-hotel" \
+  -H "Authorization: Bearer votre-cle" \
+  -F "file=@planning.xlsx"
+
+# Reponse
+{
+  "status": "ok",
+  "hotel_id": "mon-hotel",
+  "rooms_found": 5,
+  "dates_processed": 365,
+  "source_info": "Report generated 2024-01-15"
+}</code></pre>
+    </div>
+
+    <p><strong>Format attendu :</strong> Le fichier Excel doit suivre le format export de votre PMS. Le parser detecte automatiquement les types de chambres, dates et plans tarifaires.</p>
+
+    <h3>Upload Configuration JSON</h3>
+
+    <div class="card">
+        <h4>POST /upload/config</h4>
+        <p>Envoie la configuration de l'hotel (partenaires, commissions, remises).</p>
+<pre><code>curl -X POST "https://api.monhotel.com/upload/config?hotel_id=mon-hotel" \
+  -H "Authorization: Bearer votre-cle" \
+  -F "file=@config.json"
+
+# Reponse
+{
+  "status": "ok",
+  "hotel_id": "mon-hotel",
+  "partners_count": 4,
+  "has_display_order": true
+}</code></pre>
+    </div>
+
+    <p><strong>Structure du JSON de config :</strong></p>
+<pre><code>{
+  "hotel_id": "mon-hotel",
+  "partners": {
+    "Booking.com": {
+      "codes": ["BKG", "BOOK"],
+      "commission": 15,
+      "defaultDiscount": { "percentage": 0 }
+    },
+    "Expedia": {
+      "codes": ["EXP"],
+      "commission": 18,
+      "defaultDiscount": { "percentage": 5 }
+    }
+  },
+  "displayOrder": ["Standard", "Superior", "Suite"]
+}</code></pre>
+
+    <h2 id="data-access">Acces aux Donnees</h2>
+
+    <h3>Recuperer le planning</h3>
+<pre><code><span class="badge badge-get">GET</span> /data?hotel_id=mon-hotel
+
+# Retourne la structure complete : chambres, plans, dates, disponibilites</code></pre>
+
+    <h3>Recuperer la configuration</h3>
+<pre><code><span class="badge badge-get">GET</span> /config?hotel_id=mon-hotel
+
+# Retourne le JSON de config (partenaires, commissions, etc.)</code></pre>
+
+    <h3>Plans par partenaire</h3>
+<pre><code><span class="badge badge-get">GET</span> /plans/partner?hotel_id=mon-hotel&partner_name=Booking.com&room_type=Standard
+
+# Retourne les plans tarifaires compatibles avec ce partenaire
+{
+  "hotel_id": "mon-hotel",
+  "partner_name": "Booking.com",
+  "room_type": "Standard",
+  "plans": ["Standard BKG", "Flex BKG"],
+  "plans_count": 2,
+  "partner_commission": 15,
+  "partner_discount": 0
+}</code></pre>
+
+    <h3>Statut des fichiers</h3>
+<pre><code><span class="badge badge-get">GET</span> /files/status?hotel_id=mon-hotel
+
+{
+  "hotel_id": "mon-hotel",
+  "data_file_exists": true,
+  "config_exists": true,
+  "data_file_path": "/app/data/mon-hotel_data.json"
+}</code></pre>
+
+    <h2 id="simulation">Simulation Tarifaire</h2>
+
+    <p>Le moteur de simulation calcule le prix optimal en appliquant une cascade de regles : tarif de base, commission partenaire, remise, ajustement saisonnier.</p>
+
+    <div class="card">
+        <h4>POST /simulate</h4>
+<pre><code>curl -X POST "https://api.monhotel.com/simulate" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "hotel_id": "mon-hotel",
+    "room_type": "Standard",
+    "plan_name": "Standard BKG",
+    "date": "2024-06-15",
+    "base_price": 120,
+    "partner": "Booking.com",
+    "discount_percentage": 10,
+    "nights": 3
+  }'
+
+# Reponse
+{
+  "hotel_id": "mon-hotel",
+  "room_type": "Standard",
+  "plan_name": "Standard BKG",
+  "date": "2024-06-15",
+  "base_price": 120,
+  "final_price": 91.8,
+  "discount_applied": 10,
+  "commission": 15,
+  "net_revenue": 78.03,
+  "nights": 3,
+  "total_price": 275.4
+}</code></pre>
+    </div>
+
+    <h3>Parametres de simulation</h3>
+    <table>
+        <thead><tr><th>Champ</th><th>Type</th><th>Requis</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>hotel_id</code></td><td>string</td><td>Oui</td><td>Identifiant de l'hotel</td></tr>
+            <tr><td><code>room_type</code></td><td>string</td><td>Oui</td><td>Type de chambre</td></tr>
+            <tr><td><code>plan_name</code></td><td>string</td><td>Oui</td><td>Nom du plan tarifaire</td></tr>
+            <tr><td><code>date</code></td><td>string</td><td>Oui</td><td>Date (YYYY-MM-DD)</td></tr>
+            <tr><td><code>base_price</code></td><td>number</td><td>Oui</td><td>Prix de base</td></tr>
+            <tr><td><code>partner</code></td><td>string</td><td>Non</td><td>Nom du partenaire</td></tr>
+            <tr><td><code>discount_percentage</code></td><td>number</td><td>Non</td><td>Remise en %</td></tr>
+            <tr><td><code>nights</code></td><td>integer</td><td>Non</td><td>Nombre de nuits (default: 1)</td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="availability">Verification de Disponibilite</h2>
+
+    <div class="card">
+        <h4>POST /availability</h4>
+<pre><code>curl -X POST "https://api.monhotel.com/availability" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "hotel_id": "mon-hotel",
+    "room_type": "Standard",
+    "check_in": "2024-06-15",
+    "check_out": "2024-06-18"
+  }'
+
+# Reponse
+{
+  "hotel_id": "mon-hotel",
+  "room_type": "Standard",
+  "check_in": "2024-06-15",
+  "check_out": "2024-06-18",
+  "available": true,
+  "dates": [
+    {"date": "2024-06-15", "available": true, "rooms_left": 3},
+    {"date": "2024-06-16", "available": true, "rooms_left": 2},
+    {"date": "2024-06-17", "available": true, "rooms_left": 4}
+  ]
+}</code></pre>
+    </div>
+
+    <h2 id="export">Export Excel</h2>
+
+    <div class="card">
+        <h4>POST /export/excel</h4>
+        <p>Exporte les resultats de simulation en fichier Excel telechargeables.</p>
+<pre><code>curl -X POST "https://api.monhotel.com/export/excel" \
+  -H "Content-Type: application/json" \
+  -d '{"hotel_id": "mon-hotel", "simulations": [...]}' \
+  --output resultats.xlsx</code></pre>
+    </div>
+
+    <!-- ===================== FRONTEND ===================== -->
+
+    <h2 id="frontend-simulator">Frontend : Simulateur</h2>
+
+    <p>La vue principale du frontend permet de simuler des tarifs de maniere interactive.</p>
+
+    <h3>Fonctionnalites</h3>
+    <ul>
+        <li><strong>Selection d'hotel</strong> — Menu deroulant charge depuis l'API</li>
+        <li><strong>Selection du type de chambre</strong> — Filtre dynamique selon les donnees de l'hotel</li>
+        <li><strong>Choix du plan tarifaire</strong> — Filtre par partenaire si selectionne</li>
+        <li><strong>Configuration des parametres</strong> — Prix de base, remise, nombre de nuits, date</li>
+        <li><strong>Calcul instantane</strong> — Affiche prix final, commission, revenu net</li>
+        <li><strong>Export</strong> — Telecharge les resultats en Excel</li>
+    </ul>
+
+    <h3>Flux utilisateur</h3>
+    <ol>
+        <li>Selectionnez un hotel dans la liste</li>
+        <li>Choisissez un type de chambre parmi ceux disponibles</li>
+        <li>(Optionnel) Selectionnez un partenaire pour filtrer les plans</li>
+        <li>Selectionnez un plan tarifaire</li>
+        <li>Ajustez le prix de base, la remise et le nombre de nuits</li>
+        <li>Cliquez "Simuler" pour obtenir le resultat</li>
+    </ol>
+
+    <h2 id="frontend-availability">Frontend : Disponibilite</h2>
+
+    <p>Permet de verifier la disponibilite d'un type de chambre sur une plage de dates.</p>
+
+    <h3>Fonctionnalites</h3>
+    <ul>
+        <li><strong>Calendrier visuel</strong> — Vue jour par jour de la disponibilite</li>
+        <li><strong>Indicateurs couleur</strong> — Vert (disponible), Rouge (complet), Orange (peu de chambres)</li>
+        <li><strong>Selection de plage</strong> — Date d'arrivee et de depart</li>
+        <li><strong>Resume</strong> — Nombre total de nuits et statut global</li>
+    </ul>
+
+    <h2 id="frontend-admin">Frontend : Administration</h2>
+
+    <p>Interface de gestion complete pour les operations d'administration.</p>
+
+    <h3>Onglet Hotels</h3>
+    <ul>
+        <li><strong>Creer un hotel</strong> — Formulaire avec validation de l'identifiant</li>
+        <li><strong>Lister les hotels</strong> — Vue de tous les hotels avec leur statut (fichiers uploades ou non)</li>
+        <li><strong>Supprimer un hotel</strong> — Avec confirmation, supprime toutes les donnees associees</li>
+    </ul>
+
+    <h3>Onglet Uploads</h3>
+    <ul>
+        <li><strong>Upload Excel</strong> — Drag & drop ou selection de fichier, avec barre de progression</li>
+        <li><strong>Upload Config JSON</strong> — Validation du format avant envoi</li>
+        <li><strong>Statut des fichiers</strong> — Verification rapide de ce qui est uploade pour chaque hotel</li>
+    </ul>
+
+    <h3>Onglet Configuration</h3>
+    <ul>
+        <li><strong>Visualisation</strong> — Affiche la config actuelle (partenaires, commissions)</li>
+        <li><strong>Cle API</strong> — Champ pour saisir la cle API (stockee en localStorage)</li>
+    </ul>
+
+    <div class="alert alert-info">
+        <strong>Securite frontend :</strong> La cle API est stockee en <code>localStorage</code> et envoyee automatiquement dans le header <code>Authorization</code> pour les requetes proteges.
+    </div>
+
+    <!-- ===================== OPERATIONS ===================== -->
+
+    <h2 id="monitoring">Monitoring</h2>
+
+    <h3>Health Check</h3>
+<pre><code><span class="badge badge-get">GET</span> /health
+
+{
+  "status": "ok",
+  "timestamp": "2024-06-15T10:30:00",
+  "database": "healthy",
+  "version": "8.0"
+}</code></pre>
+
+    <p>Le healthcheck est utilise par :</p>
+    <ul>
+        <li>Docker (<code>HEALTHCHECK</code> dans le Dockerfile)</li>
+        <li>Coolify (verification automatique)</li>
+        <li>Vos outils de monitoring externe</li>
+    </ul>
+
+    <h3>Logs</h3>
+    <p>Les logs sont emis sur <code>stdout</code> au format :</p>
+<pre><code>2024-06-15 10:30:00 - app.routes.hotels - INFO - Hotel cree: mon-hotel
+2024-06-15 10:30:05 - app.services.parser - INFO - Donnees sauvegardees: 5 chambres</code></pre>
+
+    <p>Dans Coolify, consultez les logs via <strong>Service &gt; Logs</strong> en temps reel.</p>
+
+    <h3>Rate Limiting</h3>
+    <p>Les endpoints proteges sont limites a <strong>10 requetes par minute</strong> par IP. En cas de depassement :</p>
+<pre><code>HTTP 429 Too Many Requests
+{"detail": "Trop de requetes. Veuillez reessayer plus tard."}</code></pre>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+
+    <div class="card">
+        <h4>L'API retourne 401 Unauthorized</h4>
+        <p>Verifiez que le header <code>Authorization: Bearer VOTRE_CLE</code> est present et que la cle correspond a la variable <code>API_KEY</code> configuree.</p>
+    </div>
+
+    <div class="card">
+        <h4>Erreur 404 "Donnees introuvables"</h4>
+        <p>L'hotel existe mais aucun fichier Excel n'a ete uploade. Utilisez <code>GET /files/status</code> pour verifier, puis uploadez le planning.</p>
+    </div>
+
+    <div class="card">
+        <h4>Erreur 400 sur hotel_id</h4>
+        <p>L'identifiant ne respecte pas le format requis. Utilisez uniquement : lettres minuscules, chiffres, tirets, underscores (3-64 chars).</p>
+    </div>
+
+    <div class="card">
+        <h4>Erreur 413 "Fichier trop volumineux"</h4>
+        <p>Le fichier depasse 10 MB. Augmentez <code>MAX_UPLOAD_SIZE</code> ou reduisez la taille du fichier.</p>
+    </div>
+
+    <div class="card">
+        <h4>La base de donnees est "unhealthy"</h4>
+        <p>Verifiez que PostgreSQL est demarre et accessible. Dans Coolify, verifiez le service <code>db</code> dans les logs. Assurez-vous que <code>DATABASE_URL</code> est correct.</p>
+    </div>
+
+    <div class="card">
+        <h4>CORS bloque les requetes frontend</h4>
+        <p>Ajoutez l'URL de votre frontend dans <code>ALLOWED_ORIGINS</code> (fichier <code>app/config.py</code>). Redeployez apres modification.</p>
+    </div>
+
+    <div class="card">
+        <h4>Les migrations Alembic echouent</h4>
+<pre><code># Verifier l'etat actuel
+alembic current
+
+# Forcer la version si necessaire
+alembic stamp head
+
+# Relancer la migration
+alembic upgrade head</code></pre>
+    </div>
+
+</main>
+
+<script>
+    // Highlight active nav link on scroll
+    const sections = document.querySelectorAll('h2[id]');
+    const navLinks = document.querySelectorAll('.sidebar a[href^="#"]');
+
+    function highlightNav() {
+        let current = '';
+        sections.forEach(section => {
+            const top = section.getBoundingClientRect().top;
+            if (top < 150) current = section.id;
+        });
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+        });
+    }
+
+    window.addEventListener('scroll', highlightNav);
+    highlightNav();
+
+    // Close mobile menu on link click
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.remove('open');
+        });
+    });
+</script>
+
+</body>
+</html>
